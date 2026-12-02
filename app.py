@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-
+import urllib.request
 import pandas as pd
 import joblib
 import json
@@ -24,29 +24,42 @@ app = Flask(__name__)
 
 CORS(app)
 
-
 # ============================================================
 # FILE PATHS
 # ============================================================
 
-MODEL_PATH = "traffic_model.joblib"
-METRICS_PATH = "model_metrics.json"
-DATA_PATH = "traffic.csv"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_PATH = os.path.join(BASE_DIR, "traffic_model.joblib")
+METRICS_PATH = os.path.join(BASE_DIR, "model_metrics.json")
+DATA_PATH = os.path.join(BASE_DIR, "traffic.csv")
+
+MODEL_URL = "https://github.com/sappidisupriya630-star/AI-Based-Traffic-Network-Optimization/releases/download/v1.0.0/traffic_model.joblib"
+
+
+# ============================================================
+# DOWNLOAD MODEL IF NOT AVAILABLE
+# ============================================================
+
+if not os.path.exists(MODEL_PATH):
+
+    print("Downloading trained traffic model...")
+
+    urllib.request.urlretrieve(
+        MODEL_URL,
+        MODEL_PATH
+    )
+
+    print("Model downloaded successfully!")
 
 
 # ============================================================
 # LOAD MODEL
 # ============================================================
 
-model = None
+model = joblib.load(MODEL_PATH)
 
-if os.path.exists(MODEL_PATH):
-
-    model = joblib.load(
-        MODEL_PATH
-    )
-
-
+print("Traffic prediction model loaded successfully!")
 # ============================================================
 # LOAD MODEL METRICS
 # ============================================================
@@ -814,11 +827,7 @@ def get_confusion_matrix():
 if __name__ == "__main__":
 
     app.run(
-
-        host="127.0.0.1",
-
-        port=3000,
-
-        debug=True
-
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
     )

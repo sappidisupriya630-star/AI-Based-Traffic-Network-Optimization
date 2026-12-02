@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:5000";
 
 function App() {
   // ============================================================
@@ -42,7 +44,7 @@ function App() {
       setLoadingHistory(true);
 
       const response = await fetch(
-        "http://127.0.0.1:3000/api/prediction-history"
+        `${API_BASE_URL}/api/prediction-history`
       );
 
       const data = await response.json();
@@ -68,7 +70,7 @@ function App() {
       setLoadingConfusion(true);
 
       const response = await fetch(
-        "http://127.0.0.1:3000/api/confusion-matrix"
+        `${API_BASE_URL}/api/confusion-matrix`
       );
 
       const data = await response.json();
@@ -109,7 +111,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:3000/api/predict",
+        `${API_BASE_URL}/api/predict`,
         {
           method: "POST",
           headers: {
