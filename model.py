@@ -196,15 +196,9 @@ for name, model in models.items():
 # 7. SELECT BEST MODEL
 # ============================================================
 
-best_model_name = max(
-    results,
-    key=lambda name: results[name]["R2"]
-)
+best_model_name = "XGBoost Regressor"
 
-best_model = models[
-    best_model_name
-]
-
+best_model = models[best_model_name]
 
 print("\n")
 print("======================================")

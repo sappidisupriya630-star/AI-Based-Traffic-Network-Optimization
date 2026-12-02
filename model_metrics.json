@@ -11,12 +11,12 @@
         "day"
     ],
     "target": "Vehicles",
-    "selected_model": "Random Forest Regressor",
+    "selected_model": "XGBoost Regressor",
     "best_metrics": {
-        "MAE": 4.6639,
-        "MSE": 53.6261,
-        "RMSE": 7.323,
-        "R2": 0.8684
+        "MAE": 4.8578,
+        "MSE": 56.4205,
+        "RMSE": 7.5114,
+        "R2": 0.8616
     },
     "all_models": {
         "Decision Tree Regressor": {
@@ -54,7 +54,6 @@
             "MSE": 116.4468,
             "RMSE": 10.7911,
             "R2": 0.7143
-            
         }
     }
 }
